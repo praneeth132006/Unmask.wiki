@@ -33,7 +33,7 @@ The row under the Unmask logo stays visible while you scroll. A **red dot** on a
 | **Links** | Each link: the text you see, where it **really** goes (with the real website in bold), warnings, and buttons for extra checks |
 | **Files** | Each attachment: type, size, fingerprint (SHA-256), warnings, and a VirusTotal check |
 | **Body** | The email shown safely: scripts off, links disabled, images blocked. Switch on **Show hidden text** to see invisible text outlined in red |
-| **Privacy** | Tracking pixels and click-tracked links, which company runs them, and how to avoid tracking |
+| **Privacy** | Tracking pixels and click-tracked links, which company runs them, **where each pixel sits in the email**, and how to avoid tracking |
 | **Headers** | The path the email took to reach you, and every technical header, with a filter box |
 
 <p>
