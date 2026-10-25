@@ -10,7 +10,11 @@ At the top is the **verdict**:
 | 🟠 **Suspicious** | 20 to 49 | Some warning signs. Check with the sender another way, for example by calling them, before acting. |
 | 🟢 **No red flags found** | 0 to 19 | Nothing obviously wrong. That's not a guarantee, so stay careful. |
 
-Below it, four **summary chips** give the state of the sender, links, files and trackers at a glance. Click a chip to open that section.
+Below it, four **summary chips** give the state of the sender, links, files and trackers at a glance. Click a chip to open that section. When a genuine signature is being misused (a replayed email or a fake "passed" stamp), the sender chip says **Signature passes, but misused** instead of *Sender verified*.
+
+**What this looks like** names the kind of attack the red flags point to, such as *Password phishing*, *Callback scam* or *Replayed genuine email*, each with a confidence. Open **What Unmask couldn't check** to see this email's blind spots, such as links checked by address only or a signature not verified with the sender's key.
+
+<p><img src="https://raw.githubusercontent.com/praneeth132006/Unmask/main/docs/images/panel-assessment.png" width="320" alt="What this looks like: Replayed genuine email, high confidence"></p>
 
 Then come the findings:
 
@@ -34,7 +38,7 @@ The row under the Unmask logo stays visible while you scroll. A **red dot** on a
 | **Files** | Each attachment: type, size, fingerprint (SHA-256), warnings, and a VirusTotal check |
 | **Body** | The email shown safely: scripts off, links disabled, images blocked. Switch on **Show hidden text** to see invisible text outlined in red |
 | **Privacy** | Tracking pixels and click-tracked links, which company runs them, **where each pixel sits in the email**, and how to avoid tracking |
-| **Headers** | The path the email took to reach you, and every technical header, with a filter box |
+| **Headers** | Every DKIM signature (did the text change after signing? does the signature verify with the sender's key?), the forwarding record (ARC), the delivery path from the first server to your inbox (steps written before your provider got the email are marked *can't be verified*, and the sending server's network when that check is on), and every technical header, with a filter box |
 
 <p>
   <img src="https://raw.githubusercontent.com/praneeth132006/Unmask/main/docs/images/sender-light.png" width="230" alt="Sender tab">
@@ -55,7 +59,7 @@ The row under the Unmask logo stays visible while you scroll. A **red dot** on a
 | *Hidden text blocks* | Invisible text, often stuffed in to fool spam filters. |
 | *Sender domain was registered N days ago* | Real companies use domains that are years old. New ones are a strong warning sign. |
 
-The full list, with points, is in [CHECKS.md](What-Unmask-checks).
+The full list, with points, is in [CHECKS.md](What-Unmask-checks). How each step works, from the delivery path to the analyst write-up, is in [How Unmask analyses an email](How-Unmask-analyses-an-email).
 
 ---
 _This page is generated from [`docs/USER_GUIDE.md`](https://github.com/praneeth132006/Unmask/blob/main/docs/USER_GUIDE.md). Edit it there, not in the wiki._
