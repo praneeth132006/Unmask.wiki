@@ -20,6 +20,8 @@ Every check, what it means, and how much it adds to the risk score. The numbers 
 
 ## How the score works
 
+Every check is measured against a labelled corpus in [`extension/tests/fixtures/corpus`](https://github.com/praneeth132006/Unmask/blob/main/extension/tests/fixtures/corpus): realistic phishing emails modelled on published write-ups (CEO gift cards, a DocuSign look-alike with a pre-filled login, PayPal invoice and Geek Squad callback scams, device-code phishing, ClickFix, a locked ZIP with its password, a forged Google stamp, an HTML login attachment, a fake reply changing bank details, a replayed Google alert) and legitimate emails built like the real thing (a personal reply, an Amazon order and a Chase fraud alert with phone numbers, a Google Docs share, a Microsoft security code, a mailing-list post that broke DKIM, newsletters with encoded tracking links). Every phishing sample must be rated *High risk* and read as the right kind of attack; every legitimate one must come out clear. Add a sample by dropping an `.eml` into `phish/` or `ham/`.
+
 Each finding has a **severity** and **points**:
 
 | Severity | Meaning |
@@ -34,6 +36,7 @@ Each finding has a **severity** and **points**:
 The **score** is the sum of points, from 0 to 100:
 
 - Reassuring findings can take off **at most 15 points** in total, so a passing DMARC check can't hide real problems.
+- **Reassurance takes off nothing once there is a high or critical finding.** Passing DMARC, a verified signature or a sender you know proves who sent the email, not that it is safe: hacked accounts, replayed emails and attackers' own domains pass too.
 - **Any critical finding, or two high findings, forces at least 60**, which means *High risk*.
 - Verdict: **0–19** *No red flags found* · **20–49** *Suspicious* · **50–100** *High risk*.
 
@@ -54,10 +57,66 @@ Read from the `Authentication-Results` header that the receiving mail server (Gm
 | SPF failed | Medium | 15 | Sent from a server the domain does not allow. |
 | SPF soft-failed | Low | 8 | The sending server is not clearly authorized. |
 | No SPF | Low | 4 | The sending domain publishes no SPF policy. |
-| DKIM failed | Medium | 12 | The signature doesn't match: altered or forged. |
+| DKIM failed | Medium | 12 | The signature doesn't match: altered or forged. Only a note (0) when DMARC still passed: a mailing list or forwarder changed the email and SPF or ARC vouched for it. |
 | Not DKIM-signed | Low | 4 | No digital signature at all. |
 | Signed by a different domain | Low | 5 | Signed, but not by the From domain (normal for some mailing services). Only when DMARC didn't pass. |
 | No authentication results | Note | 0 | Usually a forwarded or pasted email that lost its headers. |
+| Fake "passed" stamp | High | 25 | An `Authentication-Results` header names a big mail provider (Google, Microsoft, Yahoo, Apple) that never handled the email. The sender wrote it; Unmask ignores it. |
+
+Which `Authentication-Results` header is used: the first one written by the provider that delivered the email to you (matched against the trusted part of the delivery path), never one from a provider that isn't in the path.
+
+### Inside the DKIM signatures
+
+Unmask also reads every `DKIM-Signature` itself and recomputes its body hash on your computer (relaxed and simple canonicalization, SHA-256 and SHA-1, the `l=` length limit). Source: [`lib/dkim.ts`](https://github.com/praneeth132006/Unmask/blob/main/extension/src/lib/dkim.ts), [`analyzers/dkim.ts`](https://github.com/praneeth132006/Unmask/blob/main/extension/src/analyzers/dkim.ts).
+
+| Check | Severity | Points | Meaning |
+|---|---|---|---|
+| A second Subject/From/Reply-To/To/Date header was added after signing | High | 22 | The signature still passes, but your mail app may show the unsigned copy |
+| The body no longer matches its signature (and your provider didn't already report the DKIM failure) | Medium | 12 | Changed after signing: a forwarder's footer or tampering. Low (4) when the copy lost its line endings |
+| Content added after an `l=` limit | Medium | 10 | Only the first part is signed; text or links were appended below it |
+| Only part of the body is signed | Low | 3 | |
+| Signature doesn't cover From | Medium | 10 | Says nothing about who sent it |
+| Signed more than 7 days before it arrived | Medium | 10 | A "DKIM replay": an old genuine email re-sent to new people |
+| Signature expired (`x=`) before it arrived | Low | 4 | |
+| Reply-To not signed by the From domain | Low | 4 | |
+| Only SHA-1 signatures | Low | 3 | |
+
+With online checks on, Unmask also fetches each signer's public key and verifies the signature itself (RSA-SHA256, RSA-SHA1 and Ed25519), the same check your provider ran on arrival. A signature that passed on arrival but fails now is treated as a rotated key, not tampering. See [Online checks](#online-checks).
+| This copy differs from what your provider verified | Note | 0 | Usually a pasted copy rather than the original |
+
+### DKIM replay
+
+A genuine signed email (often a notification the attacker triggered on their own account, with the lure in a field they control) re-sent unchanged to many people. The signature verifies and DMARC can pass, so it needs several signs together. Source: [`analyzers/replay.ts`](https://github.com/praneeth132006/Unmask/blob/main/extension/src/analyzers/replay.ts).
+
+| Check | Severity | Points |
+|---|---|---|
+| Signed by the From domain, plus two or more of: signed or written days before arrival · addressed to someone else · passed at an earlier ARC hop and failed at yours · passed on by a forwarding service (SRS bounce address) · SPF failed for an unrelated delivering server | High (20), Critical (30) with three or more | |
+
+When it fires, the *DMARC passed* reassurance is removed.
+
+### Forwarding record (ARC)
+
+Forwarding servers that support ARC record the authentication results they saw and seal them (`ARC-Seal`, `ARC-Message-Signature`, `ARC-Authentication-Results`). Unmask reads the chain's structure and results; it does not verify the seals' signatures. Source: [`analyzers/arc.ts`](https://github.com/praneeth132006/Unmask/blob/main/extension/src/analyzers/arc.ts).
+
+| Check | Severity | Points | Meaning |
+|---|---|---|---|
+| Chain broken: a set missing or incomplete, or a server marked it `cv=fail` | Low | 3 | |
+| Passed at the first server, DMARC failed at yours | Note | 0 | Forwarded or re-sent in between: normal for mailing lists, and also how replayed emails look |
+
+---
+
+## Delivery path
+
+The `Received` headers, read from the bottom up the way an analyst reads them. Lines written by your own mail provider are trusted; lines below the point where your provider took the email were written by servers you can't check, possibly the sender itself, and the Headers tab marks them *can't be verified*. Source: [`analyzers/received.ts`](https://github.com/praneeth132006/Unmask/blob/main/extension/src/analyzers/received.ts).
+
+| Check | Severity | Points | Meaning |
+|---|---|---|---|
+| Delivery times out of order by over 6 hours, involving an unverifiable line | Medium | 10 | Forged delivery lines are written by the sender, who guesses the times |
+| Delivery times out of order by over 10 minutes | Low | 4 | Usually a wrong server clock |
+| Sent straight from a computer (`DESKTOP-…`, `localhost`, an IP, a name without a dot) | Medium | 10 | Companies send through named mail servers |
+| The server that handed it to your provider has no DNS name | Low | 4 | |
+| Written more than 3 days before it arrived | Low | 6 | Old signed emails re-sent to new people ("DKIM replay") look like this |
+| Dated more than 2 hours in the future | Low | 5 | |
 
 ---
 
@@ -74,11 +133,28 @@ Source: [`analyzers/sender.ts`](https://github.com/praneeth132006/Unmask/blob/ma
 | ↳ same, already explained by a look-alike finding | Medium | 10 | |
 | Organisation name from free webmail | Medium | 15 | "IT Helpdesk" or "PayPal" sending from gmail.com |
 | Replies go to a free webmail address | High | 20 | Reply-To `secure-team@protonmail.com` |
-| Replies go to another domain | Medium | 12 | |
+| Replies go to another domain | Medium | 12 | Not counted for verified share and invite notifications (Google Docs, Dropbox, DocuSign…), which put the person who shared in Reply-To |
 | Bounce address on another domain | Low | 3 | Normal for newsletters, so it barely counts |
 | No valid From address | Medium | 10 | |
 
 **Domain age** (online, on by default; see [Online checks](#online-checks)): registered under 30 days ago **High 25**; under 6 months **Medium 10**; no registration record **Medium 10**; older is a note. Skipped for free webmail and known brands.
+
+### How the email was built
+
+Each mail service builds its emails its own way; scam tools build them differently. Source: [`analyzers/identity.ts`](https://github.com/praneeth132006/Unmask/blob/main/extension/src/analyzers/identity.ts).
+
+| Check | Severity | Points | Example |
+|---|---|---|---|
+| Two or more From headers | High | 20 | Your mail app shows one sender, filters checked another |
+| Claims Gmail, Outlook.com or Yahoo, but its Message-ID wasn't made there (and DMARC didn't pass) | Medium | 12 | `ceo.office@gmail.com` with `Message-ID: <…@vps-1234.example.net>` |
+| Sent with a bulk spam tool (`X-Mailer`) | Medium | 12 | Leaf PHPMailer, Atomic Mail Sender, Gammadyne, SendBlaster |
+| Sent by a script on a website (`X-PHP-Originating-Script`, PHPMailer, …) | Medium (10) when it claims a brand, otherwise Low (3) | | |
+| "Re:" in the subject with no In-Reply-To, References or Thread-Index | Low | 6 | A made-up conversation. "Fwd:" is not flagged |
+| Your provider had to add the Message-ID (`SMTPIN_ADDED`) | Low | 3 | |
+| A genuine, signed brand email addressed to someone else (not a list or your own forwarding) | Low | 5 | A replayed notification |
+| The sender name or subject spells a brand with disguised letters | Medium | 15 | `PаyPal` with a Cyrillic а, `Net\u200bflix` with a zero-width space |
+| The sender name mixes alphabets or hides invisible characters | Medium | 10 | |
+| The subject does | Low | 5 | |
 
 ---
 
@@ -91,7 +167,7 @@ Unmask compares each domain against **50+ frequently impersonated brands** (PayP
 How a domain is normalized before comparing:
 
 - Unicode tricks are decoded (`xn--pypal-4ve.com` → `pаypal.com`).
-- Look-alike characters become their Latin twins: Cyrillic `а е о р с у х`, Greek `ο ν ρ`, digits `0→o 1→l 3→e 5→s`, and `rn→m`, `vv→w`.
+- Look-alike characters become their Latin twins: Unicode's own confusables list ([UTS #39](https://www.unicode.org/reports/tr39/), about 1,600 characters from Cyrillic, Greek, Coptic, Cherokee, mathematical and full-width letters), plus digits `0→o 1→l 3→e 5→s`, and `rn→m`, `vv→w`. The table is generated by `node scripts/gen-confusables.mjs confusables.txt`.
 - Accents are removed.
 
 What counts as a match:
@@ -119,11 +195,13 @@ Findings are grouped by type: the same problem on several links becomes one find
 | `javascript:` / `data:` link | Critical | 30 |
 | Text shows one site, link goes to another | High | 25 |
 | Real host hidden behind `@` (`https://paypal.com@evil.top`) | High | 25 |
+| Carries an email address after the `#`, plain or base64 (a phishing kit pre-filling its fake login page) | High | 18 |
 | Punycode / internationalized domain | High | 20 |
 | Points straight at an IP address | High | 20 |
 | Domain contains a brand it doesn't own | High | 18 |
 | URL shortener (bit.ly, tinyurl, …) | Medium | 10 |
-| Free hosting or forms service (Firebase, Netlify, Google Forms, IPFS, …) | Medium | 10 |
+| Carries a base64-encoded email address in its path or query (not on the sender's own or a mail-tracking domain) | Medium | 10 |
+| Free hosting or forms service (Firebase, Netlify, Cloudflare Pages/Workers/R2, Azure Web Apps, Google Forms, IPFS, Telegraph, …) | Low | 5 |
 | Downloads a risky file (`.exe`, `.zip`, `.iso`, …) | Medium | 8 |
 | Domain ending popular with scammers (`.top`, `.xyz`, `.zip`, …) | Low | 6 |
 | 4+ subdomains | Low | 5 |
@@ -190,6 +268,8 @@ Source: [`analyzers/content.ts`](https://github.com/praneeth132006/Unmask/blob/m
 | Pressure and urgency, 2+ phrases | Medium | 12 |
 | Pressure and urgency, 1 phrase | Low | 5 |
 | JavaScript inside the email | Medium | 10 |
+| The whole message is a clickable picture (under 40 characters of text) | Medium | 10 |
+| The message is only a picture | Low | 4 |
 | Mentions money, prizes or payments | Low | 8 |
 | Hidden text over 600 characters | Medium | 8 |
 | Hidden text 200–600 characters | Low | 3 |
@@ -198,6 +278,22 @@ Source: [`analyzers/content.ts`](https://github.com/praneeth132006/Unmask/blob/m
 **Hidden text** means elements styled `display:none`, `visibility:hidden`, fully transparent, a zero-size font, collapsed to zero height, or text coloured the same as its background. The Body tab's **Show hidden text** switch outlines it in red.
 
 **Phrases** include "within 24 hours", "account has been suspended", "unusual sign-in", "final notice", "verify your account", "confirm your password", "update your payment information", "mailbox full", "gift card", "wire transfer" and more. Hovering these findings marks the words in the email.
+
+---
+
+## Attack techniques
+
+Named techniques that analysts recognise by their shape rather than by a bad link or a failed check. Source: [`analyzers/techniques.ts`](https://github.com/praneeth132006/Unmask/blob/main/extension/src/analyzers/techniques.ts).
+
+| Check | Severity | Points | What it looks for |
+|---|---|---|---|
+| Callback scam ("TOAD") | Critical (30) with a "didn't make this charge / cancel / refund" line, otherwise High (22) | | A phone number, an instruction to call, a charge, renewal or invoice, and a dispute or an amount. No link: the scam happens on the phone. From a verified brand's own domain (DMARC pass, not free webmail) it is only a Low (3) note |
+| A real notification platform carrying a scammer's message | Critical (30) when it carries a callback number with a dispute line, otherwise High (22) | | An email that passed DMARC from PayPal, DocuSign, QuickBooks/Intuit, Square, Google, Microsoft, Dropbox, Adobe Sign, Zoom… (services that let anyone send invoices, shares and invites with their own text) containing a callback phone number, a link with its own high-risk flags, or a personal webmail contact. Replaces the callback finding |
+| Device-code phishing | High | 22 | A link to a real device sign-in page (`microsoft.com/devicelogin`, `google.com/device`, `github.com/login/device`…) or a code to enter there. The page is genuine; the code signs the attacker's device in |
+| Consent (app-permission) link | High (20) when it asks for mail/file access (`offline_access`, `Mail.Read`, Gmail, Drive…) or sends you on to an unrelated `redirect_uri`, otherwise Medium (12) | | A link straight to a Microsoft or Google OAuth authorize page |
+| "ClickFix": paste a command into your computer | Critical (35) with both keyboard steps and a command, or *Windows key + R* then *Ctrl + V* (pasting into the Run box); otherwise High (22) | | Steps like *Windows key + R, Ctrl + V* together with Run/PowerShell/Terminal, or commands such as `powershell -enc`, `mshta https://…`, `iex(`, `curl … \| sh` |
+| HTML/SVG attachment that copies a command to your clipboard | Critical | 35 | `navigator.clipboard.writeText` or `execCommand('copy')` with PowerShell, mshta or cmd |
+| Password-protected archive with its password in the email | Critical | 30 | A locked ZIP (so scanners can't look inside) plus "Password: 4471" in the subject or body |
 
 ---
 
@@ -212,6 +308,11 @@ Source: [`analyzers/history.ts`](https://github.com/praneeth132006/Unmask/blob/m
 | "You've never received mail from example.xyz": first email from both this address and its domain | Low (Medium with another sender problem) | 5 (10) |
 | First email from this address, but you know the domain | Note | 0 |
 | You've had 3+ emails from this sender | Good | −5 |
+| **Fingerprint changed:** a sender you've had 3+ emails from asks, for the first time, for replies to go to another domain | Medium | 15 |
+| Fingerprint changed: a sender who always signed their emails sent one without a signature, or two or more traits changed | Medium | 12 |
+| Fingerprint changed: one trait (delivering mail service, Message-ID domain, mail program) | Low | 4 |
+
+**Fingerprints.** For every sender, Unmask remembers how their emails are usually built: the DKIM signing domain, the mail service that handed them to your provider, the Message-ID domain, the mail program, and any Reply-To domain. Analysts compare a suspicious email with a known-good one from the same sender; this does it automatically, but only for traits that were consistent in at least 75% of earlier emails. Emails without real headers (Outlook's page view) are not used. Source: [`analyzers/fingerprint.ts`](https://github.com/praneeth132006/Unmask/blob/main/extension/src/analyzers/fingerprint.ts).
 
 First-contact warnings start once Unmask knows 10 senders, so a new install doesn't flag everyone.
 
@@ -230,6 +331,16 @@ Source: [`analyzers/protection.ts`](https://github.com/praneeth132006/Unmask/blo
 | Uses a trusted address, but fails authentication | High | 25 |
 | Trusted sender, verified by DMARC or a DKIM signature from their domain | Good | −10, and no first-contact warning |
 | Trusted sender, but the email has no authentication results to verify | Note | 0 |
+
+---
+
+## What this looks like
+
+Source: [`core/assessment.ts`](https://github.com/praneeth132006/Unmask/blob/main/extension/src/core/assessment.ts). The Summary groups the red flags into the kind of attack they point to, the way an analyst writes up a case, with a confidence from the weight of the evidence (critical 3, high 2, medium 1, low ½; 3+ is high confidence, 2+ medium):
+
+*Forged sender address* · *Impersonation* · *Password phishing* · *Account access trick* (consent and device-code) · *Malware delivery* · *Callback scam* · *Payment fraud* · *Replayed genuine email* · *Possibly a hacked account*.
+
+It adds no points. Below it, **What Unmask couldn't check** lists the blind spots of this particular email: missing headers, DKIM signatures not verified with the signer's key, delivery steps written before your provider got the email, links checked by address only, files read but not run, and remote images not loaded.
 
 ---
 
@@ -308,6 +419,9 @@ These run only when you click them, except domain age and domain intelligence, w
 | **Redirect trace** (your server) | The link | The redirect chain (informational) |
 | **First TLS certificate** (crt.sh) | The sender's domain and up to 3 link domains | First certificate in the last 7 days: High 20 · last 30 days: Medium 10 · a link domain that never had one: Low 4 |
 | **Mail records** (dns.google) | The sender's domain | No mail server and no website: Medium 12 · no MX: Medium 8 · missing SPF/DMARC: Low 2 each |
+| **How hard the domain is to fake** (dns.google, same lookup) | The sender's domain | SPF `+all` (anyone may send): Medium 10 · SPF `?all`: Low 3 · DMARC `p=none` on an email that didn't pass: Low 4 · certified BIMI logo with enforced DMARC, and this email passed: Good −3 |
+| **Who runs the sending server** (dns.google; off by default) | The IP of the server that delivered the email to your provider | Home or mobile connection (`dynamic`, `dsl`, `pool`, `cable`… in its DNS name): Medium 10 · rented-server network (DigitalOcean, Hetzner, Contabo, Vultr, OVH, M247…): Medium 8 when it claims a brand, otherwise Low 3 · DNS name doesn't resolve back to the IP: Low 3. The network and country are shown on the Headers tab |
+| **DKIM signature check** (dns.google) | Each signing key's DNS name (`selector._domainkey.domain`) | Headers changed after signing: Medium 12 · signature names a brand key that doesn't exist: Medium 12 (other domains Low 4) · key withdrawn: Low 5 · key under 1024 bits: Low 5 · key in test mode: Low 2 · verified and aligned with From: Good −5 |
 
 Well-known brands and webmail providers are skipped for the automatic lookups.
 
