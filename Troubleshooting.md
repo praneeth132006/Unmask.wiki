@@ -19,6 +19,12 @@ Copy the key again from your [API key page](https://www.virustotal.com/gui/my-ap
 **"VirusTotal rate limit reached."**
 Free keys allow 4 lookups per minute. Wait a minute and try again.
 
+**"Hybrid Analysis says this key is not valid."**
+New Hybrid Analysis accounts must be verified, and API access can need approval. Open your profile on hybrid-analysis.com to check.
+
+**"Permission not granted" on a lookup.**
+Chrome asks once for permission to contact the service. Unmask only sends fingerprints and links, never files. Click the button again and choose *Allow*.
+
 **I updated the code but nothing changed.**
 Run `pnpm build`, click **↻** on the Unmask card in `chrome://extensions`, then reload Gmail.
 
