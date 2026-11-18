@@ -5,6 +5,7 @@ Links in emails often bounce through several addresses (`bit.ly → tracker → 
 1. In the **Links** tab, click **Trace redirects** on any link.
 2. The first time, Unmask explains what will happen. Click **Allow and trace**, then **Allow** in Chrome's prompt. You only do this once.
 3. The redirect chain appears in the card: each address, its status code, and how it redirected (HTTP, a `<meta refresh>` or JavaScript).
+4. Unmask also reads the **final page** (without running it) and tells you if it is a **fake Microsoft, Google or Okta sign-in page**, the **real sign-in page passed through someone else's server** (the kind of kit that steals your login session and gets past MFA), or a page hidden behind a **"prove you're human" CAPTCHA**. These become red flags in the report.
 
 **What happens behind the scenes:** Unmask's background worker requests the link **without cookies or logins**, never opens it in a tab, and never runs its code. It reads only the first part of each page to spot meta or JavaScript redirects. Links pointing at your own network (your router, `localhost`, `192.168.x.x`) are refused.
 

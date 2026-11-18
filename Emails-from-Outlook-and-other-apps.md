@@ -137,7 +137,25 @@ Importing only adds to their list; it never deletes what they already have. The 
 
 ---
 
+## 8f2. On-device AI (Chrome, optional)
+
+In **Settings → Privacy**, Chrome users with a recent desktop Chrome can turn on **Let Chrome's on-device AI read emails**. Chrome's own built-in model (Gemini Nano) then reads each email **on your computer** and adds a card to the Summary: what the email asks you to do (pay, sign in, call a number…) and two plain sentences on why the verdict fits, in English, Spanish, German, French or Japanese. Nothing is sent anywhere.
+
+- It's **off by default**, and the setting only appears where Chrome has the model. Firefox and older computers don't show it.
+- The first time, click **Download the model** in the card: Chrome downloads it once (several GB, over an unmetered connection). Chrome needs about 22 GB of free disk and 16 GB of memory or a graphics card with more than 4 GB.
+- AI can be wrong, so it never decides a verdict on its own. It adds at most one red flag, at most *Medium*, and only for a request the other checks didn't already catch.
+
+## 8f3. Was this right?
+
+<img src="https://raw.githubusercontent.com/praneeth132006/Unmask/main/docs/images/panel-was-this-right.png" width="420" alt="Was this right: what will be shared, with Open a GitHub issue and Copy instead">
+
+At the end of the Summary, **Was this right?** lets you report a wrong verdict. Choose *No, it got this wrong*, pick whether it was a false alarm or a missed scam, and you see exactly what would be shared: the verdict, the score, the names of the checks that fired and the Unmask version, plus the sender's domain only if you tick it. The email, your address and its links are never included. **Open a GitHub issue** opens a pre-filled form you can edit or discard; **Copy instead** copies the text.
+
+---
+
 ## 8g. Family mode: ask someone you trust
+
+<img src="https://raw.githubusercontent.com/praneeth132006/Unmask/main/docs/images/gmail-family-ask.png" width="420" alt="Family mode: the warning before a risky link offers Ask Sam and Go back">
 
 For a parent, a grandparent, or anyone who'd rather have a second pair of eyes. In **Settings → Family mode**, tick **Ask someone I trust before risky emails** and enter the helper's name and email.
 
@@ -152,6 +170,8 @@ Family mode is a guard rail, not a cage: someone determined can still copy a lin
 ---
 
 ## 8h. Practice: spot the scam
+
+<img src="https://raw.githubusercontent.com/praneeth132006/Unmask/main/docs/images/practice-quiz.png" width="420" alt="Practice: an email, the answer, the lesson and Unmask's explanation">
 
 Open the panel with no email selected and click **Practise spotting scams**, or use the link on the welcome tab. You get 10 realistic, made-up emails (about six scams and four real ones) built like the real thing: a boss asking for gift cards, a changed bank account, a callback "invoice", a fake job, a payroll calendar invite, a device-code login, a ClickFix "CAPTCHA", and genuine bank alerts, shares and security codes. Choose *It's a scam* or *It's real*, then see the lesson and Unmask's explanation in plain words. Nothing in the emails can be clicked, and nothing is sent anywhere. It works well for family members, classes and team awareness sessions.
 

@@ -58,6 +58,11 @@ The row under the Unmask logo stays visible while you scroll. A **red dot** on a
 | *Risky attachment* | A file type that can run code or open a fake login page, or a file pretending to be a PDF. |
 | *Hidden text blocks* | Invisible text, often stuffed in to fool spam filters. |
 | *Sender domain was registered N days ago* | Real companies use domains that are years old. New ones are a strong warning sign. |
+| *Calendar invite about "payroll" links to …* | A meeting invite whose link isn't Zoom, Teams or Meet. Your calendar may keep it even after you delete the email. |
+| *SVG image contains JavaScript* | A "picture" that runs code when opened, usually to show a fake login page. Don't open it. |
+| *Looks like a fake job offer* | Paid "tasks", fees, a cheque to buy equipment, or an interview moved to Telegram or WhatsApp. |
+| *First time … sends you a file-share or sign-in link* | Someone you know has never sent you one before. Their account may have been hacked: ask them another way. |
+| *Lands on a fake Microsoft sign-in page* | After **Trace redirects**: the link ends on a copy of a real login page. |
 
 The full list, with points, is in [CHECKS.md](What-Unmask-checks). How each step works, from the delivery path to the analyst write-up, is in [How Unmask analyses an email](How-Unmask-analyses-an-email).
 
