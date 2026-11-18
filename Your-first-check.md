@@ -4,9 +4,9 @@
 
 When you open a different email, the panel follows automatically. In a conversation with several messages, a menu at the top lets you pick which message to inspect.
 
-You don't have to open the panel to be protected: risky emails also get a warning banner inside Gmail (see [Warnings inside your inbox](Emails-from-Outlook-and-other-apps#8a-warnings-inside-your-inbox)).
+You don't have to open the panel to be protected: risky emails also get a warning banner inside Gmail (see [Warnings inside your inbox](Warnings-inside-your-inbox#5-warnings-inside-your-inbox)).
 
-<img src="https://raw.githubusercontent.com/praneeth132006/Unmask/main/docs/images/welcome-example.png" width="420" alt="The welcome tab: a made-up scam email with Unmask's High risk warning">
+<img src="https://raw.githubusercontent.com/praneeth132006/Unmask/main/docs/images/start/welcome-example.png" width="420" alt="The welcome tab: a made-up scam email with Unmask's High risk warning">
 
 **Want to see a warning first?** Right after install Unmask opens a welcome tab that checks a made-up scam email, so you know what a warning looks like. Any time later, open the panel with no email selected and click **See an example phishing email**. The empty panel also shows what Unmask did this week (emails checked, warnings, risky clicks stopped), counted only on your computer.
 

@@ -5,7 +5,7 @@ Click inside the Gmail tab so it's the active tab. The panel follows the tab you
 Gmail was open before Unmask was installed or updated. Click **Reload Gmail** in the panel, or reload the tab.
 
 **"Could not analyze this email".**
-<img src="https://raw.githubusercontent.com/praneeth132006/Unmask/main/docs/images/error-light.png" width="260" align="right" alt="Error box with technical details">
+<img src="https://raw.githubusercontent.com/praneeth132006/Unmask/main/docs/images/panel/error-light.png" width="260" align="right" alt="Error box with technical details">
 Click **Try again**. If it still fails, you can always analyze the email as a file: in Gmail, ⋮ → **Download message**, then drop the file on the panel. To report the problem, open **Technical details**, click **Copy details**, and include them in a [GitHub issue](https://github.com/praneeth132006/Unmask/issues). The details contain only status codes, never your email.
 
 <br clear="right">

@@ -1,6 +1,6 @@
 VirusTotal checks files and links against 70+ antivirus engines. It's free. Unmask only ever sends a file's **fingerprint** (a SHA-256 hash), never the file itself.
 
-<img src="https://raw.githubusercontent.com/praneeth132006/Unmask/main/docs/images/setup-virustotal.png" width="300" align="right" alt="VirusTotal setup steps in the panel">
+<img src="https://raw.githubusercontent.com/praneeth132006/Unmask/main/docs/images/settings/setup-virustotal.png" width="300" align="right" alt="VirusTotal setup steps in the panel">
 
 **The easy way:** click **Check on VirusTotal** on any attachment, or **VirusTotal** on any link. If no key is set up yet, the panel shows these steps right there:
 

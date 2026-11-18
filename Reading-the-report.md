@@ -1,6 +1,6 @@
 ## The summary
 
-<img src="https://raw.githubusercontent.com/praneeth132006/Unmask/main/docs/images/overview-light.png" width="300" align="right" alt="Summary tab">
+<img src="https://raw.githubusercontent.com/praneeth132006/Unmask/main/docs/images/panel/overview-light.png" width="300" align="right" alt="Summary tab">
 
 At the top is the **verdict**:
 
@@ -14,7 +14,7 @@ Below it, four **summary chips** give the state of the sender, links, files and 
 
 **What this looks like** names the kind of attack the red flags point to, such as *Password phishing*, *Callback scam* or *Replayed genuine email*, each with a confidence. Open **What Unmask couldn't check** to see this email's blind spots, such as links checked by address only or a signature not verified with the sender's key.
 
-<p><img src="https://raw.githubusercontent.com/praneeth132006/Unmask/main/docs/images/panel-assessment.png" width="320" alt="What this looks like: Replayed genuine email, high confidence"></p>
+<p><img src="https://raw.githubusercontent.com/praneeth132006/Unmask/main/docs/images/panel/panel-assessment.png" width="320" alt="What this looks like: Replayed genuine email, high confidence"></p>
 
 Then come the findings:
 
@@ -41,9 +41,9 @@ The row under the Unmask logo stays visible while you scroll. A **red dot** on a
 | **Headers** | Every DKIM signature (did the text change after signing? does the signature verify with the sender's key?), the forwarding record (ARC), the delivery path from the first server to your inbox (steps written before your provider got the email are marked *can't be verified*, and the sending server's network when that check is on), and every technical header, with a filter box |
 
 <p>
-  <img src="https://raw.githubusercontent.com/praneeth132006/Unmask/main/docs/images/sender-light.png" width="230" alt="Sender tab">
-  <img src="https://raw.githubusercontent.com/praneeth132006/Unmask/main/docs/images/body-light.png" width="230" alt="Body tab with hidden text revealed">
-  <img src="https://raw.githubusercontent.com/praneeth132006/Unmask/main/docs/images/privacy-light.png" width="230" alt="Privacy tab">
+  <img src="https://raw.githubusercontent.com/praneeth132006/Unmask/main/docs/images/panel/sender-light.png" width="230" alt="Sender tab">
+  <img src="https://raw.githubusercontent.com/praneeth132006/Unmask/main/docs/images/panel/body-light.png" width="230" alt="Body tab with hidden text revealed">
+  <img src="https://raw.githubusercontent.com/praneeth132006/Unmask/main/docs/images/panel/privacy-light.png" width="230" alt="Privacy tab">
 </p>
 
 ## What the most common red flags mean

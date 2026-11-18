@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/praneeth132006/Unmask/main/docs/images/settings-light.png" width="280" align="right" alt="Settings">
+<img src="https://raw.githubusercontent.com/praneeth132006/Unmask/main/docs/images/settings/settings-light.png" width="280" align="right" alt="Settings">
 
 Open Settings with the **gear icon**. The **?** icon next to it opens this guide.
 
@@ -9,8 +9,8 @@ Open Settings with the **gear icon**. The **?** icon next to it opens this guide
 - **Privacy → Check how old the sender's domain is:** on by default. It sends only the domain name (for example `example.com`) to rdap.org, the public registry lookup.
 - **Privacy → Check certificate history and mail records:** on by default. Sends only domain names to crt.sh and dns.google to spot brand-new certificates and domains without mail records, and fetches each DKIM signing key so Unmask can verify signatures itself.
 - **Privacy → Check who runs the sending server:** off by default. Sends the IP address of the server that delivered the email (never your own) to dns.google, to spot mail sent from home connections and rented servers.
-- **Privacy → Let Chrome's on-device AI read emails:** off by default, Chrome only. See [On-device AI](Emails-from-Outlook-and-other-apps#8f2-on-device-ai-chrome-optional).
-- **Family mode:** the helper's name and email, and an optional PIN that locks Settings. See [Family mode](Emails-from-Outlook-and-other-apps#8g-family-mode-ask-someone-you-trust).
+- **Privacy → Let Chrome's on-device AI read emails:** off by default, Chrome only. See [On-device AI](On-device-AI-Chrome-optional#14-on-device-ai-chrome-optional).
+- **Family mode:** the helper's name and email, and an optional PIN that locks Settings. See [Family mode](Family-mode-ask-someone-you-trust#8-family-mode-ask-someone-you-trust).
 - **Appearance:** System (follows your computer), Light or Dark. The sun/moon button in the header switches it too.
 - **Advanced → Redirect tracing:** *Inside Unmask* (default) or *My own server*, with the server's address.
 

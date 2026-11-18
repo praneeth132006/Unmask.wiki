@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/praneeth132006/Unmask/main/docs/images/trace-dark.png" width="280" align="right" alt="Trace redirects explainer card">
+<img src="https://raw.githubusercontent.com/praneeth132006/Unmask/main/docs/images/panel/trace-dark.png" width="280" align="right" alt="Trace redirects explainer card">
 
 Links in emails often bounce through several addresses (`bit.ly → tracker → final page`). **Trace redirects** shows every step and where the link really ends, without opening it.
 
