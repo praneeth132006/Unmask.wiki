@@ -66,5 +66,13 @@ The row under the Unmask logo stays visible while you scroll. A **red dot** on a
 
 The full list, with points, is in [CHECKS.md](What-Unmask-checks). How each step works, from the delivery path to the analyst write-up, is in [How Unmask analyses an email](How-Unmask-analyses-an-email).
 
+## Why the score is what it is
+
+Under the findings, **Why the score is …** lists every check that added points (or took them off) as a bar, largest first. The bars add up to the number in the ring. Good signs such as a passing DMARC check are shown crossed out when something serious was also found: they prove who sent the email, not that it is safe.
+
+## Warn someone about it
+
+On Suspicious and High risk emails, **Warn someone about this email** makes a picture of the verdict (what it pretends to be, the main reasons and what to do) to paste into a family or team chat, or copies the same as text. Addresses are written as `paypa1[.]top` so nobody can click them by mistake.
+
 ---
 _This page is generated from [`docs/USER_GUIDE.md`](https://github.com/praneeth132006/Unmask/blob/main/docs/USER_GUIDE.md). Edit it there, not in the wiki._

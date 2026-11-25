@@ -13,5 +13,9 @@ Unmask can also analyze any saved email:
 
 To open Unmask's panel outside Gmail, click its toolbar icon on any page. In **Firefox** the panel opens in the sidebar.
 
+## Check a text message or a link
+
+Scams arrive by text message and WhatsApp too. Open the panel with no email selected and click **Check a text message or link**, then paste the message, a bare link, or a whole email with its headers. A message has no sender to verify, so only its links and wording are checked. It runs on your computer; nothing is sent. The same check is on the [website](https://praneeth132006.github.io/Unmask/#try), with no install.
+
 ---
 _This page is generated from [`docs/USER_GUIDE.md`](https://github.com/praneeth132006/Unmask/blob/main/docs/USER_GUIDE.md). Edit it there, not in the wiki._

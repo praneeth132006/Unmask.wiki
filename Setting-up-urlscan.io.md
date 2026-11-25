@@ -11,5 +11,9 @@ Click **Sandbox scan** on any link and follow the steps in the panel:
 
 A scan takes 10 to 30 seconds. **Every scan is private**: only your urlscan.io key can see its result and screenshot; it never appears in urlscan's public feed or search, or in urlscan Pro for its security partners. The screenshot is fetched with your key and shown in the Links tab, with **Save screenshot** to keep a copy, and where the link lands is added to the report and exports.
 
+## Preview the page safely
+
+With a urlscan.io key set up, the **Wait, this link goes to** warning in Gmail and Outlook has a **Preview the page safely** button. urlscan.io opens the link in its own sandbox browser, privately, and Unmask shows its screenshot and where the link ended, so you can see the fake sign-in page without loading it yourself. A scan takes up to a minute and counts towards urlscan's free daily limit.
+
 ---
 _This page is generated from [`docs/USER_GUIDE.md`](https://github.com/praneeth132006/Unmask/blob/main/docs/USER_GUIDE.md). Edit it there, not in the wiki._
