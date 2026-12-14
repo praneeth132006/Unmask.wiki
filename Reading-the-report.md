@@ -74,5 +74,13 @@ Under the findings, **Why the score is …** lists every check that added points
 
 On Suspicious and High risk emails, **Warn someone about this email** makes a picture of the verdict (what it pretends to be, the main reasons and what to do) to paste into a family or team chat, or copies the same as text. Addresses are written as `paypa1[.]top` so nobody can click them by mistake.
 
+## Scam radar: warn every other Unmask user
+
+Below that, **Report this scam** shares the scam with everyone who uses Unmask, without sharing the email. Unmask turns the scam into a few **anonymous fingerprints**: one-way codes made from the website its links go to, the sender's domain, any attached files, and the shape of the subject and layout. The codes can't be turned back into the email, your address or the links. **What is shared** lists every code before you send.
+
+The button opens a GitHub issue with only those codes (and the brand name, if the scam faked one). You need a GitHub account and you press **Submit** yourself, so your GitHub name shows as the reporter. When **two different people** report the same fingerprint, it goes onto the public list at the next website update (every 6 hours). Cases in [Scam watch](https://praneeth132006.github.io/Unmask/scams.html) are on it straight away.
+
+Everyone's Unmask downloads that list a few times a day and compares each email with it on the computer. A match shows **N Unmask users reported this scam** (or **Matches a confirmed scam campaign**), adds to the score, and says which part matched. Downloading the list sends nothing about your email. Turn it off under **Settings → Privacy → Scam radar**.
+
 ---
 _This page is generated from [`docs/USER_GUIDE.md`](https://github.com/praneeth132006/Unmask/blob/main/docs/USER_GUIDE.md). Edit it there, not in the wiki._
