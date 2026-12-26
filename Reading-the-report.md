@@ -36,9 +36,9 @@ The row under the Unmask logo stays visible while you scroll. A **red dot** on a
 | **Sender** | Who really sent the email: the real address, where replies go, how old the domain is, and SPF/DKIM/DMARC results explained in plain language |
 | **Links** | Each link: the text you see, where it **really** goes (with the real website in bold), warnings, and buttons for extra checks |
 | **Files** | Each attachment: type, size, fingerprint (SHA-256), warnings, and a VirusTotal check |
-| **Body** | The email shown safely: scripts off, links disabled, images blocked. Switch on **Show hidden text** to see invisible text outlined in red |
-| **Privacy** | Tracking pixels and click-tracked links, which company runs them, **where each pixel sits in the email**, and how to avoid tracking |
-| **Headers** | Every DKIM signature (did the text change after signing? does the signature verify with the sender's key?), the forwarding record (ARC), the delivery path from the first server to your inbox (steps written before your provider got the email are marked *can't be verified*, and the sending server's network when that check is on), and every technical header, with a filter box |
+| **Message** | The email shown safely: scripts off, links disabled, images blocked. Switch on **Show hidden text** to see invisible text outlined in red |
+| Message → **Privacy** | Tracking pixels and click-tracked links, which company runs them, **where each pixel sits in the email**, and how to avoid tracking |
+| Sender → **Headers** | Every DKIM signature (did the text change after signing? does the signature verify with the sender's key?), the forwarding record (ARC), the delivery path from the first server to your inbox (steps written before your provider got the email are marked *can't be verified*, and the sending server's network when that check is on), and every technical header, with a filter box |
 
 <p>
   <img src="https://raw.githubusercontent.com/praneeth132006/Unmask/main/docs/images/panel/sender-light.png" width="230" alt="Sender tab">
@@ -76,9 +76,9 @@ On Suspicious and High risk emails, **Warn someone about this email** makes a pi
 
 ## Scam radar: warn every other Unmask user
 
-Below that, **Report this scam** shares the scam with everyone who uses Unmask, without sharing the email. Unmask turns the scam into a few **anonymous fingerprints**: one-way codes made from the website its links go to, the sender's domain, any attached files, and the shape of the subject and layout. The codes can't be turned back into the email, your address or the links. **What is shared** lists every code before you send.
+Open **Report to others, or export** and press **Report on GitHub** to warn everyone who uses Unmask, without sharing the email. Unmask turns the scam into a few **fingerprints**: codes made from the website its links go to, the sender's domain, any attached files, and the shape of the subject and layout. Your address and the text can't be worked out from them, but someone determined could work out which website or sender domain a code stands for. A company whose name was only faked, your own organisation and harmless links are left out. **What is shared** lists every code and what it was made from before you send.
 
-The button opens a GitHub issue with only those codes (and the brand name, if the scam faked one). You need a GitHub account and you press **Submit** yourself, so your GitHub name shows as the reporter. When **two different people** report the same fingerprint, it goes onto the public list at the next website update (every 6 hours). Cases in [Scam watch](https://praneeth132006.github.io/Unmask/scams.html) are on it straight away.
+The button opens a public GitHub issue with only those codes (and the brand name, if the scam faked one). You need a GitHub account and you press **Submit** yourself, so your GitHub name shows as the reporter. A maintainer looks at each report before it goes onto the public list. Cases in [Scam watch](https://praneeth132006.github.io/Unmask/scams.html) are on it already. If your own website or domain is listed by mistake, open an issue titled "Scam radar removal".
 
 Everyone's Unmask downloads that list a few times a day and compares each email with it on the computer. A match shows **N Unmask users reported this scam** (or **Matches a confirmed scam campaign**), adds to the score, and says which part matched. Downloading the list sends nothing about your email. Turn it off under **Settings → Privacy → Scam radar**.
 

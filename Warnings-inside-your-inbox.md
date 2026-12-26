@@ -6,7 +6,7 @@ Unmask checks each email as you open it, even when its panel is closed:
 - **Before replying** to an email whose replies are set to go to a different address, Unmask shows where your answer would really go.
 - **First contact:** Unmask remembers, only on your device, who normally emails you. It tells you when a sender has never emailed you before, or when "PayPal" writes from a domain your PayPal emails never came from. It starts doing this after it has seen 10 senders.
 
-All of these are on by default; each can be switched off in **Settings → Protection inside Gmail**.
+All of these are on by default; each can be switched off in **Settings → Protection inside your mailbox**.
 
 ---
 _This page is generated from [`docs/USER_GUIDE.md`](https://github.com/praneeth132006/Unmask/blob/main/docs/USER_GUIDE.md). Edit it there, not in the wiki._

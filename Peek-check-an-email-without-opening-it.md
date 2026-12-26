@@ -16,7 +16,7 @@
 
 The row's badge updates with the full result, so you won't need to Peek again.
 
-**New emails are checked automatically.** With **Settings → Protection inside Gmail → Check new emails before I open them** (on by default), Unmask Peeks at up to 15 unread emails in the list you're looking at, one at a time, and badges the risky ones before you open anything. Turn it off if you'd rather only check emails when you click Peek.
+**New emails are checked automatically.** With **Settings → Protection inside your mailbox → Check new emails before I open them** (on by default), Unmask Peeks at up to 15 unread emails in the list you're looking at, one at a time, and badges the risky ones before you open anything. Turn it off if you'd rather only check emails when you click Peek.
 
 **No Peek buttons?**
 1. Make sure you have version 0.3.0 or later: the version is at the bottom of Settings.
